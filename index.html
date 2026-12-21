@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎬 Совместный досуг — как создать мультфильм вместе с ребёнком</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Comic Sans MS', 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #ffe6f0, #e6f0ff, #e6fff5);
+    min-height: 100vh;
+    color: #2d2d2d;
+    line-height: 1.7;
+    padding: 20px;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+  header { text-align: center; padding: 30px 10px 20px; }
+  h1 {
+    font-size: clamp(28px, 6vw, 46px);
+    color: #ff4d8d;
+    text-shadow: 3px 3px 0 #fff;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .subtitle {
+    font-size: clamp(15px, 3vw, 20px);
+    color: #6b4eff;
+    background: white;
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 30px;
+    box-shadow: 0 4px 0 rgba(107,78,255,0.2);
+    margin-top: 10px;
+  }
+  .age-box {
+    background: #fff8e1;
+    border: 3px dashed #ffb74d;
+    border-radius: 22px;
+    padding: 18px 22px;
+    margin: 20px 0;
+    font-size: 17px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .age-box .emoji { font-size: 34px; flex-shrink: 0; }
+  .intro, .method-card, .tips, .sources {
+    background: white;
+    border-radius: 28px;
+    padding: 26px;
+    margin: 26px 0;
+    box-shadow: 0 10px 0 rgba(0,0,0,0.06);
+  }
+  .intro { border: 3px solid #ffd6e7; font-size: 18px; }
+  .method-1 { border: 3px solid #7ee8a2; background: linear-gradient(180deg,#f0fff5,white); }
+  .method-2 { border: 3px solid #7ec8e8; background: linear-gradient(180deg,#f0f8ff,white); }
+  .method-title {
+    font-size: clamp(22px, 4vw, 30px);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .method-1 .method-title { color: #22a85a; }
+  .method-2 .method-title { color: #1a7fb8; }
+  .method-emoji { font-size: 38px; animation: wiggle 3s infinite; }
+  @keyframes wiggle {
+    0%,100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+  .method-desc {
+    font-size: 17px;
+    margin-bottom: 18px;
+    color: #555;
+    background: rgba(255,255,255,.75);
+    padding: 12px 16px;
+    border-radius: 16px;
+  }
+  .step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+    background: rgba(255,255,255,.85);
+    padding: 16px;
+    border-radius: 18px;
+    box-shadow: 0 4px 0 rgba(0,0,0,.05);
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+    box-shadow: 0 4px 0 rgba(0,0,0,.15);
+  }
+  .method-1 .step-num { background: linear-gradient(135deg,#7ee8a2,#3dd68c); }
+  .method-2 .step-num { background: linear-gradient(135deg,#7ec8e8,#3da8e0); }
+  .step-content { flex: 1; min-width: 0; }
+  .step-title { font-size: 19px; font-weight: bold; margin-bottom: 6px; }
+  .step-text { font-size: 16px; color: #444; }
+  .step-text ul { list-style: none; margin-top: 8px; }
+  .step-text li { padding-left: 26px; position: relative; margin-bottom: 6px; }
+  .step-text li::before { content: '✅'; position: absolute; left: 0; }
+  code {
+    background: #2d2d2d;
+    color: #7ee8a2;
+    padding: 2px 8px;
+    border-radius: 7px;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 14px;
+    word-break: break-all;
+  }
+  .code-block {
+    background: #2d2d2d;
+    color: #7ee8a2;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 13px;
+    overflow-x: auto;
+    margin: 8px 0;
+    border-left: 5px solid #ff4d8d;
+    line-height: 1.5;
+    white-space: pre-wrap;
+  }
+  .warning {
+    background: #fff8e1;
+    border: 3px dashed #ffb74d;
+    border-radius: 20px;
+    padding: 16px 20px;
+    margin: 18px 0;
+    font-size: 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .warning-emoji { font-size: 30px; flex-shrink: 0; }
+  .paid {
+    background: #ffeef0;
+    border: 3px dashed #ff7b8a;
+    border-radius: 20px;
+    padding: 16px 20px;
+    margin: 18px 0;
+    font-size: 16px;
+  }
+  .tips h2, .sources h2 {
+    font-size: clamp(22px,4vw,28px);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tips { background: linear-gradient(135deg,#fff0f7,#f0e6ff); border: 3px solid #ffb3d9; }
+  .tips h2 { color: #b84eff; }
+  .tip-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    background: white;
+    padding: 12px 16px;
+    border-radius: 14px;
+    align-items: flex-start;
+  }
+  .tip-emoji { font-size: 26px; flex-shrink: 0; }
+  .sources { border: 3px solid #b3e0ff; }
+  .sources h2 { color: #1a7fb8; }
+  .source-link {
+    display: block;
+    background: #f0f8ff;
+    padding: 10px 14px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    text-decoration: none;
+    color: #1a7fb8;
+    font-size: 14px;
+    word-break: break-all;
+    border-left: 5px solid #7ec8e8;
+  }
+  .source-link:hover { background: #e0f0ff; transform: translateX(4px); }
+  footer { text-align: center; padding: 34px 10px; font-size: 18px; color: #6b4eff; }
+  .footer-big { font-size: clamp(24px,5vw,34px); margin-bottom: 8px; }
+  @media (max-width: 600px) {
+    body { padding: 10px; }
+    .method-card, .intro, .tips, .sources { padding: 18px 14px; }
+    .step { flex-direction: column; align-items: center; text-align: center; }
+    .step-text ul li { text-align: left; }
+    .age-box, .warning { flex-direction: column; align-items: center; text-align: center; }
+    .code-block { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>🎬 Совместный досуг</h1>
+  <div class="subtitle">✨ Как создать мультфильм вместе с ребёнком или внуком ✨</div>
+</header>
+
+<div class="age-box">
+  <div class="emoji">👨‍👩‍👧‍👦</div>
+  <div>
+    <b>Совместный досуг:</b> скоро каникулы — самое время провести их с детьми и внуками.
+    Эта инструкция — <b>для совместной работы родителей и детей</b>.
+    Ребёнок 7–11 лет делает всё вместе со взрослым: нужны терминал, Python, мощный компьютер или платный ключ.
+    Подросткам 14+ можно попробовать самостоятельно, но лучше с подсказкой взрослого.
+  </div>
+</div>
+
+<div class="intro">
+  <p>👋 Скоро каникулы! Это отличное время, чтобы <b>вместе с ребёнком или внуком</b> сделать первый мультфильм.</p>
+  <p>Представь: вы пишете словами, что происходит на экране — а компьютер сам рисует видео! 🎨</p>
+  <p>В этом документе два способа. <b>Выберите тот, который вам больше нравится.</b> 😊</p>
+</div>
+
+<!-- СПОСОБ 1 -->
+<div class="method-card method-1">
+  <div class="method-title">
+    <span class="method-emoji">🖥️</span>
+    <span>Способ 1: Всё на своём компьютере</span>
+  </div>
+  <div class="method-desc">
+    Это как построить свой кинотеатр дома 🏠. <b>Бесплатно</b>, но нужен очень мощный компьютер
+    и много места на диске (модель весит десятки гигабайт).
+  </div>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <div class="step-title">Проверьте компьютер вместе</div>
+      <div class="step-text">
+        Нужно:
+        <ul>
+          <li><b>Git</b> — чтобы скачивать код</li>
+          <li><b>Python</b> (рекомендуется 3.10–3.11; точную версию смотрите в README репозитория) или Anaconda</li>
+          <li><b>Видеокарта NVIDIA</b> с драйверами CUDA</li>
+          <li>Для качества 720p нужна карта уровня <b>RTX 4090</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <div class="step-title">Скачайте код Wan 2.2</div>
+      <div class="step-text">
+        Откройте терминал и напишите:
+        <div class="code-block">git clone https://github.com/Wan-Video/Wan2.2.git
+cd Wan2.2</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <div class="step-title">Скачайте модель Wan2.2-TI2V-5B</div>
+      <div class="step-text">
+        Это лёгкая модель для дома. Она поддерживает 720p и 24 кадра/с.
+        <div class="code-block">pip install "huggingface_hub[cli]"
+huggingface-cli download Wan-AI/Wan2.2-TI2V-5B --local-dir ./Wan2.2-TI2V-5B</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-content">
+      <div class="step-title">Установите зависимости</div>
+      <div class="step-text">
+        <div class="code-block">pip install -r requirements.txt</div>
+        Нужен <b>torch >= 2.4.0</b>. После установки можно генерировать видео.
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">5</div>
+    <div class="step-content">
+      <div class="step-title">Сгенерируйте видео</div>
+      <div class="step-text">
+        Пример команды из официальной инструкции:
+        <div class="code-block">python generate.py --task ti2v-5B --size 1280*704 --ckpt_dir ./Wan2.2-TI2V-5B --offload_model True --convert_model_dtype --t5_cpu --prompt "a red kitten playing with a blue ball in a sunny garden"</div>
+        Вместо текста в кавычках напишите свою сцену. Модель лучше понимает английские и китайские описания (см. советы ниже).
+      </div>
+    </div>
+  </div>
+
+  <div class="warning">
+    <div class="warning-emoji">⚠️</div>
+    <div>
+      <b>Взрослым:</b> без мощной видеокарты Способ 1 может не запуститься.
+      Модель занимает десятки гигабайт. Ребёнку нужна помощь на каждом шаге.
+    </div>
+  </div>
+</div>
+
+<!-- СПОСОБ 2 -->
+<div class="method-card method-2">
+  <div class="method-title">
+    <span class="method-emoji">☁️</span>
+    <span>Способ 2: Через Claude Code и платный API</span>
+  </div>
+  <div class="method-desc">
+    Это как заказать пиццу с доставкой 🍕: видео делает сервер в интернете.
+    Но это <b>не бесплатное облако</b>, а сторонний сервис RunAPI. Нужен платный ключ.
+  </div>
+
+  <div class="paid">
+    <b>💳 Важно:</b> Способ 2 требует:
+    <ul style="margin:8px 0 0 20px;">
+      <li>установленный <b>Node.js</b> (для команды <code>npx</code>);</li>
+      <li><b>Claude Code</b> с подпиской;</li>
+      <li>ключ <b>RUNAPI_API_KEY</b> с сайта runapi.ai — генерация платная.</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <div class="step-title">Получите ключ RunAPI</div>
+      <div class="step-text">
+        Взрослый заходит на <b>runapi.ai</b>, создаёт ключ и копирует его.
+        Ключ вставляется прямо в команду на следующем шаге — отдельную переменную окружения создавать не нужно.
+        Без ключа генерация не работает.
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <div class="step-title">Подключите MCP-сервер wan-mcp</div>
+      <div class="step-text">
+        В обычном терминале:
+        <div class="code-block">claude mcp add wan --env RUNAPI_API_KEY=ВАШ_КЛЮЧ -- npx -y @runapi.ai/wan-mcp</div>
+        Вместо <b>ВАШ_КЛЮЧ</b> вставьте свой ключ. Версию пакета <b>не закрепляем</b>: так команда не сломается, если пакет обновится.
+        Помните: ключ сохранится в истории терминала, поэтому не показывайте её другим.
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <div class="step-title">Проверьте подключение</div>
+      <div class="step-text">
+        <div class="code-block">claude mcp list</div>
+        Напротив <b>wan</b> должно быть <b>✔ Connected</b>.
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-content">
+      <div class="step-title">Создайте видео</div>
+      <div class="step-text">
+        <ul>
+          <li>Запустите <code>claude</code></li>
+          <li>Напишите: <i>«Используй сервер wan, чтобы сгенерировать видео: a red kitten playing with a blue ball in a sunny garden»</i></li>
+          <li>Подтвердите разрешение, когда Claude спросит ✅</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="tips" style="margin:18px 0 0; background:linear-gradient(135deg,#e6fff5,#f0f8ff); border-color:#7ee8a2;">
+    <h2 style="color:#22a85a; font-size:20px;">💡 Если Wan уже стоит локально</h2>
+    <p style="font-size:16px;">Можно попросить Claude Code в папке Wan2.2: <i>«Запусти скрипт генерации видео с таким-то описанием сцены»</i>. Claude запустит локальную команду без MCP.</p>
+  </div>
+</div>
+
+<!-- СОВЕТЫ -->
+<div class="tips">
+  <h2>🌟 Полезные советы</h2>
+  <div class="tip-item">
+    <div class="tip-emoji">🎨</div>
+    <div><b>Описывайте сцену ярко!</b> Чем больше деталей — тем красивее мультфильм.</div>
+  </div>
+  <div class="tip-item">
+    <div class="tip-emoji">🌍</div>
+    <div><b>Пробуйте английский.</b> Модель Wan лучше всего понимает описания на английском и китайском. Если сцена получается не такой, как вы хотели, опишите её по-английски — например, попросите Claude перевести описание.</div>
+  </div>
+  <div class="tip-item">
+    <div class="tip-emoji">🧩</div>
+    <div><b>Начните с простого.</b> Сначала короткое видео на 5 секунд.</div>
+  </div>
+  <div class="tip-item">
+    <div class="tip-emoji">💻</div>
+    <div><b>Нет мощной видеокарты?</b> Используйте Способ 2, но помните: он платный.</div>
+  </div>
+  <div class="tip-item">
+    <div class="tip-emoji">🔑</div>
+    <div><b>Ключ API — секрет!</b> Никому не показывайте <code>RUNAPI_API_KEY</code>.</div>
+  </div>
+  <div class="tip-item">
+    <div class="tip-emoji">📖</div>
+    <div><b>Читайте ошибки.</b> В терминале часто есть подсказка, что исправить.</div>
+  </div>
+</div>
+
+<!-- ИСТОЧНИКИ -->
+<div class="sources">
+  <h2>🔗 Проверенные источники</h2>
+  <a class="source-link" href="https://github.com/Wan-Video/Wan2.2" target="_blank" rel="noopener noreferrer">1. Официальный репозиторий Wan2.2 на GitHub</a>
+  <a class="source-link" href="https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B" target="_blank" rel="noopener noreferrer">2. Модель Wan2.2-TI2V-5B на Hugging Face</a>
+  <a class="source-link" href="https://github.com/runapi-ai/wan-mcp" target="_blank" rel="noopener noreferrer">3. Официальный репозиторий wan-mcp</a>
+  <a class="source-link" href="https://code.claude.com/docs/en/mcp-quickstart" target="_blank" rel="noopener noreferrer">4. Документация Claude Code по MCP (англ.)</a>
+</div>
+
+<footer>
+  <div class="footer-big">🎉 Хороших каникул и весёлого совместного творчества! 🎉</div>
+  <p>Главное — делать вместе: родители, дети, бабушки и дедушки. 💪</p>
+</footer>
+
+</div>
+</body>
+</html>
